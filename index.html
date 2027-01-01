@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090912">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AIR ROOM">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>AIR ROOM</title>
+<style>
+:root{color-scheme:dark;--bg:#090912;--panel:#17172a;--line:#b69aff33;--text:#f2efff;--muted:#a19bb9;--violet:#b69aff;--cyan:#83d9ef}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0,#2b1d49 0,transparent 35%),radial-gradient(ellipse at 0 70%,#102039 0,transparent 35%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 17px calc(92px + env(safe-area-inset-bottom))}
+header{height:65px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.mark{font-size:30px;color:var(--violet);text-shadow:0 0 18px #b69aff}.brand b{display:block;font-size:13px;letter-spacing:2px}.brand small{display:block;font-size:8px;letter-spacing:1.5px;color:var(--muted);margin-top:3px}.local{font-size:9px;letter-spacing:1px;border:1px solid var(--line);border-radius:20px;padding:8px 10px;color:#c5bddb}.local:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#7ee0ad;margin-right:6px}
+.panel{background:linear-gradient(135deg,#25213bdc,#111523e8);border:1px solid var(--line);border-radius:22px;box-shadow:0 15px 40px #0005,inset 0 1px #fff08;backdrop-filter:blur(16px)}
+.hero{padding:23px 20px 17px;margin-top:8px;position:relative;overflow:hidden;min-height:195px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--violet);font-weight:700}.hero h1{font-size:27px;letter-spacing:-1px;margin:13px 0 7px;max-width:230px}.hero h1 span{color:var(--violet)}.hero p{font-size:11px;color:var(--muted);margin:0}.time{display:flex;align-items:baseline;gap:12px;margin-top:26px}.time strong{font-size:27px}.time small{font-size:8px;letter-spacing:1px;color:var(--muted)}.orb{position:absolute;right:-28px;top:33px;width:130px;height:130px;border-radius:50%;border:1px solid #b69aff66;background:radial-gradient(circle at 35% 35%,#b69aff44,transparent 60%);box-shadow:0 0 45px #9b75ff22,inset 0 0 30px #9b75ff1c}.orb:after{content:"";position:absolute;inset:15px;border:1px solid #b69aff66;border-radius:50%;transform:rotateX(65deg) rotate(25deg)}
+.heading{display:flex;justify-content:space-between;align-items:end;margin:25px 2px 12px}.heading h2{font-size:16px;margin:5px 0 0}.muted{color:var(--muted)}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:110px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:17px;color:var(--text);background:linear-gradient(145deg,#211e35e8,#111523f0);font:inherit;position:relative}.tile:active{transform:scale(.98)}.glyph{font-size:21px;color:var(--violet);display:block;margin-bottom:8px}.tile b{font-size:12px;display:block}.tile small{font-size:9px;color:var(--muted);display:block;margin-top:4px}.arrow{position:absolute;right:12px;top:10px;color:#77718f}.note{padding:12px}.note textarea{width:100%;height:75px;background:transparent;border:0;outline:0;resize:vertical;color:var(--text);font:12px -apple-system,sans-serif}.note textarea::placeholder{color:#77728e}.notefoot{border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:9px;color:var(--muted)}.save{border:0;border-radius:10px;padding:9px 13px;background:linear-gradient(120deg,#b69aff,#7d7ad9);color:#100e1d;font-weight:700}
+nav{position:fixed;z-index:3;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;height:66px;display:flex;justify-content:space-around;align-items:center;border:1px solid var(--line);border-radius:18px;background:#11111eeF;backdrop-filter:blur(18px)}nav button{background:none;border:0;color:#817c98;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;min-width:50px}nav button span{font-size:19px}nav button small{font-size:8px}nav button.active{color:var(--violet)}.toast{position:fixed;z-index:5;bottom:90px;left:50%;transform:translate(-50%,10px);opacity:0;background:#29243e;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:11px;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark">◈</span><div><b>AIR ROOM</b><small>PERSONAL DIGITAL SPACE</small></div></div><div class="local">LOCAL MODE</div></header>
+<main>
+<section class="panel hero"><div class="eyebrow">WELCOME BACK</div><h1>Твоё пространство<span>.</span></h1><p>Тихое место среди цифрового шума.</p><div class="time"><strong id="clock">--:--</strong><small id="date">ЗАГРУЗКА</small></div><div class="orb"></div></section>
+<div class="heading"><div><div class="eyebrow">QUICK ACCESS</div><h2>Быстрый доступ</h2></div><span class="muted" style="font-size:9px">01 / 04</span></div>
+<section class="tiles">
+<button class="tile" data-tab="Персонажи"><span class="glyph">✧</span><b>Персонажи</b><small>Твоя команда</small><span class="arrow">↗</span></button>
+<button class="tile" data-tab="Помощник"><span class="glyph">⌘</span><b>Помощник</b><small>Идеи и задачи</small><span class="arrow">↗</span></button>
+<button class="tile" data-tab="Хранилище"><span class="glyph">▤</span><b>Хранилище</b><small>Личные заметки</small><span class="arrow">↗</span></button>
+<button class="tile" data-tab="Музыка"><span class="glyph">♫</span><b>Музыка</b><small>Твой вайб</small><span class="arrow">↗</span></button>
+</section>
+<div class="heading"><div><div class="eyebrow">PERSONAL SPACE</div><h2>Быстрая заметка</h2></div></div>
+<section class="panel note"><textarea id="note" placeholder="Запиши мысль, чтобы не потерять её…"></textarea><div class="notefoot"><span id="state">Хранится на этом устройстве</span><button class="save" id="save">Сохранить</button></div></section>
+</main>
+<nav><button class="active" data-tab="Главная"><span>⌂</span><small>Главная</small></button><button data-tab="Персонажи"><span>✧</span><small>Персонажи</small></button><button data-tab="Помощник"><span>⌘</span><small>Помощник</small></button><button data-tab="Хранилище"><span>▤</span><small>Хранилище</small></button><button data-tab="Настройки"><span>⚙</span><small>Настройки</small></button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);function tick(){let d=new Date();$('clock').textContent=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()}tick();setInterval(tick,15000);
+try{$('note').value=localStorage.getItem('airroom-note')||''}catch(e){}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+$('save').onclick=()=>{try{localStorage.setItem('airroom-note',$('note').value);$('state').textContent='Сохранено локально ✓';toast('Заметка сохранена')}catch(e){toast('Хранилище недоступно в этом режиме')}};
+$('note').oninput=()=>$('state').textContent='Есть несохранённые изменения';
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{let t=b.dataset.tab;if(t==='Главная'){toast('Ты уже на главной');return}toast(t+' — добавим в следующем обновлении');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b))});
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+}
+</script>
+</body></html>
