@@ -2,45 +2,487 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090912">
-<title>AIR ROOM</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#a9d8fa">
+<title>AIR ROOM — Anime Meadow · Rigged Character</title>
 <style>
-:root{color-scheme:dark;--bg:#090912;--panel:#17172a;--line:#b69aff33;--text:#f2efff;--muted:#a19bb9;--violet:#b69aff;--cyan:#83d9ef}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0,#2b1d49 0,transparent 35%),radial-gradient(ellipse at 0 70%,#102039 0,transparent 35%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 17px calc(92px + env(safe-area-inset-bottom))}
-header{height:65px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.mark{font-size:30px;color:var(--violet);text-shadow:0 0 18px #b69aff}.brand b{display:block;font-size:13px;letter-spacing:2px}.brand small{display:block;font-size:8px;letter-spacing:1.5px;color:var(--muted);margin-top:3px}.local{font-size:9px;letter-spacing:1px;border:1px solid var(--line);border-radius:20px;padding:8px 10px;color:#c5bddb}.local:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#7ee0ad;margin-right:6px}
-.panel{background:linear-gradient(135deg,#25213bdc,#111523e8);border:1px solid var(--line);border-radius:22px;box-shadow:0 15px 40px #0005,inset 0 1px #fff08;backdrop-filter:blur(16px)}
-.hero{padding:23px 20px 17px;margin-top:8px;position:relative;overflow:hidden;min-height:195px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--violet);font-weight:700}.hero h1{font-size:27px;letter-spacing:-1px;margin:13px 0 7px;max-width:230px}.hero h1 span{color:var(--violet)}.hero p{font-size:11px;color:var(--muted);margin:0}.time{display:flex;align-items:baseline;gap:12px;margin-top:26px}.time strong{font-size:27px}.time small{font-size:8px;letter-spacing:1px;color:var(--muted)}.orb{position:absolute;right:-28px;top:33px;width:130px;height:130px;border-radius:50%;border:1px solid #b69aff66;background:radial-gradient(circle at 35% 35%,#b69aff44,transparent 60%);box-shadow:0 0 45px #9b75ff22,inset 0 0 30px #9b75ff1c}.orb:after{content:"";position:absolute;inset:15px;border:1px solid #b69aff66;border-radius:50%;transform:rotateX(65deg) rotate(25deg)}
-.heading{display:flex;justify-content:space-between;align-items:end;margin:25px 2px 12px}.heading h2{font-size:16px;margin:5px 0 0}.muted{color:var(--muted)}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:110px;text-align:left;padding:14px;border:1px solid var(--line);border-radius:17px;color:var(--text);background:linear-gradient(145deg,#211e35e8,#111523f0);font:inherit;position:relative}.tile:active{transform:scale(.98)}.glyph{font-size:21px;color:var(--violet);display:block;margin-bottom:8px}.tile b{font-size:12px;display:block}.tile small{font-size:9px;color:var(--muted);display:block;margin-top:4px}.arrow{position:absolute;right:12px;top:10px;color:#77718f}.note{padding:12px}.note textarea{width:100%;height:75px;background:transparent;border:0;outline:0;resize:vertical;color:var(--text);font:12px -apple-system,sans-serif}.note textarea::placeholder{color:#77728e}.notefoot{border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:9px;color:var(--muted)}.save{border:0;border-radius:10px;padding:9px 13px;background:linear-gradient(120deg,#b69aff,#7d7ad9);color:#100e1d;font-weight:700}
-nav{position:fixed;z-index:3;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;height:66px;display:flex;justify-content:space-around;align-items:center;border:1px solid var(--line);border-radius:18px;background:#11111eeF;backdrop-filter:blur(18px)}nav button{background:none;border:0;color:#817c98;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;min-width:50px}nav button span{font-size:19px}nav button small{font-size:8px}nav button.active{color:var(--violet)}.toast{position:fixed;z-index:5;bottom:90px;left:50%;transform:translate(-50%,10px);opacity:0;background:#29243e;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:11px;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-
-.storage-view{display:none;margin-top:18px}.storage-view.active{display:block}.view-head{display:flex;align-items:center;gap:12px;margin:12px 0 18px}.back{border:1px solid var(--line);background:#211e35;color:var(--text);border-radius:12px;padding:10px 13px;font:inherit}.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.folder{min-height:130px;text-align:left;padding:16px;border:1px solid var(--line);border-radius:18px;color:var(--text);background:linear-gradient(145deg,#211e35e8,#111523f0);font:inherit}.folder .glyph{font-size:27px}.folder b{display:block;font-size:13px}.folder small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.storage-actions{display:flex;gap:9px;align-items:center;margin:15px 0}.upload{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(120deg,#b69aff,#7d7ad9);color:#100e1d;font-weight:700;border:0;border-radius:12px;padding:11px 15px;font-size:11px}.upload input{display:none}.file-list{display:grid;gap:9px}.file-card{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#17172acc;min-width:0}.file-icon{font-size:22px;color:var(--violet);width:30px;text-align:center}.file-info{flex:1;min-width:0}.file-info b{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-info small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.file-card button{border:1px solid var(--line);background:#28223e;color:var(--text);border-radius:9px;padding:7px 9px;font-size:10px}.empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:16px}.storage-note{font-size:10px;color:var(--muted);line-height:1.5;margin:13px 2px}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;background:#a9d8fa;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;inset:0;pointer-events:none;color:white;text-shadow:0 2px 8px #3458}
+#brand{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;font-size:11px;letter-spacing:3px;font-weight:800;background:#18384b44;border:1px solid #ffffff55;border-radius:20px;padding:9px 13px;backdrop-filter:blur(8px)}
+#help{position:absolute;top:calc(14px + env(safe-area-inset-top));right:15px;text-align:right;font-size:10px;line-height:1.55;background:#18384b44;border:1px solid #ffffff55;border-radius:14px;padding:9px 12px;backdrop-filter:blur(8px)}
+#title{position:absolute;left:50%;top:17%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:clamp(20px,4vw,36px);font-weight:800;letter-spacing:2px;color:#fff;text-shadow:0 3px 18px #3a7d8b88;opacity:1;transition:opacity 1.5s}
+#title small{display:block;font-size:10px;letter-spacing:4px;font-weight:500;margin-top:8px}
+#bottom{position:absolute;bottom:calc(15px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:1px;background:#18384b44;padding:8px 13px;border-radius:20px;border:1px solid #ffffff55;white-space:nowrap}
+#joy{position:fixed;left:22px;bottom:calc(28px + env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;border:1px solid #ffffff9c;background:#ffffff30;backdrop-filter:blur(5px);pointer-events:auto;display:none}
+#nub{position:absolute;width:48px;height:48px;left:34px;top:34px;border-radius:50%;background:#fff9;border:1px solid white;box-shadow:0 3px 12px #3455}
+#jump{position:fixed;right:24px;bottom:calc(42px + env(safe-area-inset-bottom));width:70px;height:70px;border-radius:50%;border:1px solid #fff;background:#ffffff55;color:white;font-size:25px;display:none;pointer-events:auto;box-shadow:0 4px 15px #3455}
+#loading{position:fixed;inset:0;background:linear-gradient(#a9d8fa,#d8edfa 50%,#80bf72);display:grid;place-items:center;color:#fff;font-weight:700;letter-spacing:3px;z-index:5;transition:opacity .6s}
+#loading.hide{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark">◈</span><div><b>AIR ROOM</b><small>PERSONAL DIGITAL SPACE</small></div></div><div class="local">LOCAL MODE</div></header>
-<main id="homeView">
-<section class="panel hero"><div class="eyebrow">WELCOME BACK</div><h1>Твоё пространство<span>.</span></h1><p>Тихое место среди цифрового шума.</p><div class="time"><strong id="clock">--:--</strong><small id="date">ЗАГРУЗКА</small></div><div class="orb"></div></section>
-<div class="heading"><div><div class="eyebrow">QUICK ACCESS</div><h2>Быстрый доступ</h2></div><span class="muted" style="font-size:9px">01 / 04</span></div>
-<section class="tiles">
-<button class="tile" data-tab="Персонажи"><span class="glyph">✧</span><b>Персонажи</b><small>Твоя команда</small><span class="arrow">↗</span></button>
-<button class="tile" data-tab="Помощник"><span class="glyph">⌘</span><b>Помощник</b><small>Идеи и задачи</small><span class="arrow">↗</span></button>
-<button class="tile" data-tab="Хранилище"><span class="glyph">▤</span><b>Хранилище</b><small>Личные заметки</small><span class="arrow">↗</span></button>
-<button class="tile" data-tab="Музыка"><span class="glyph">♫</span><b>Музыка</b><small>Твой вайб</small><span class="arrow">↗</span></button>
-</section>
-<div class="heading"><div><div class="eyebrow">PERSONAL SPACE</div><h2>Быстрая заметка</h2></div></div>
-<section class="panel note"><textarea id="note" placeholder="Запиши мысль, чтобы не потерять её…"></textarea><div class="notefoot"><span id="state">Хранится на этом устройстве</span><button class="save" id="save">Сохранить</button></div></section>
-</main>
-<section id="storageView" class="storage-view"><div class="view-head"><button class="back" id="storageBack">← Назад</button><div><div class="eyebrow">PERSONAL STORAGE</div><h2 style="margin:4px 0 0;font-size:19px">Хранилище</h2></div></div><div id="folderHome" class="folder-grid"><button class="folder" data-folder="gallery"><span class="glyph">▧</span><b>Галерея</b><small>Фотографии и видео</small></button><button class="folder" data-folder="files"><span class="glyph">▤</span><b>Файлы</b><small>Документы и другие файлы</small></button><button class="folder" data-folder="music"><span class="glyph">♫</span><b>Музыка</b><small>Аудиофайлы</small></button></div><div id="folderContent" hidden><div class="view-head"><button class="back" id="folderBack">← Папки</button><div><div class="eyebrow" id="folderEyebrow">FOLDER</div><h2 id="folderTitle" style="margin:4px 0 0;font-size:19px"></h2></div></div><div class="storage-actions"><label class="upload">＋ Добавить<input id="filePicker" type="file" multiple></label></div><div id="storedItems" class="file-list"></div></div><p class="storage-note">Файлы сохраняются локально на этом устройстве в хранилище браузера. Они не загружаются в интернет и не синхронизируются с другими устройствами.</p></section>
 
-<nav><button class="active" data-tab="Главная"><span>⌂</span><small>Главная</small></button><button data-tab="Персонажи"><span>✧</span><small>Персонажи</small></button><button data-tab="Помощник"><span>⌘</span><small>Помощник</small></button><button data-tab="Хранилище"><span>▤</span><small>Хранилище</small></button><button data-tab="Настройки"><span>⚙</span><small>Настройки</small></button></nav>
-<div class="toast" id="toast"></div>
+<div id="loading">AIR ROOM · LOADING WORLD</div>
+<div id="hud">
+<div id="brand">◈ AIR ROOM</div>
+<div id="help">WASD / ↑↓←→ — MOVE<br>DRAG — CAMERA · SPACE — JUMP</div>
+<div id="title">ANIME MEADOW<small>A LITTLE WORLD OF YOUR OWN</small></div>
+<div id="bottom">EXPLORE THE MEADOW ✿</div>
+</div>
+<div id="joy"><div id="nub"></div></div>
+<button id="jump">↑</button>
+
 <script>
-const $=id=>document.getElementById(id);function tick(){let d=new Date();$('clock').textContent=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()}tick();setInterval(tick,15000);
-try{$('note').value=localStorage.getItem('airroom-note')||''}catch(e){}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
-$('save').onclick=()=>{try{localStorage.setItem('airroom-note',$('note').value);$('state').textContent='Сохранено локально ✓';toast('Заметка сохранена')}catch(e){toast('Хранилище недоступно в этом режиме')}};
-$('note').oninput=()=>$('state').textContent='Есть несохранённые изменения';
-let currentFolder='gallery';const folderMeta={gallery:{title:'Галерея',eyebrow:'PHOTOS & VIDEOS',accept:'image/*,video/*'},files:{title:'Файлы',eyebrow:'YOUR FILES',accept:'*/*'},music:{title:'Музыка',eyebrow:'YOUR MUSIC',accept:'audio/*'}};let dbPromise;function openDB(){if(!('indexedDB'in window))return Promise.reject(Error('IndexedDB недоступен'));if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{let r=indexedDB.open('air-room-storage',1);r.onupgradeneeded=()=>{let db=r.result;if(!db.objectStoreNames.contains('items')){let s=db.createObjectStore('items',{keyPath:'id',autoIncrement:true});s.createIndex('folder','folder',{unique:false})}};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});return dbPromise}function getItems(folder){return openDB().then(db=>new Promise((resolve,reject)=>{let q=db.transaction('items','readonly').objectStore('items').index('folder').getAll(folder);q.onsuccess=()=>resolve(q.result.sort((a,b)=>b.created-a.created));q.onerror=()=>reject(q.error)}))}function saveItem(item){return openDB().then(db=>new Promise((resolve,reject)=>{let tx=db.transaction('items','readwrite');tx.objectStore('items').add(item);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)}))}function deleteItem(id){return openDB().then(db=>new Promise((resolve,reject)=>{let tx=db.transaction('items','readwrite');tx.objectStore('items').delete(Number(id));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)}))}function formatSize(n){return n<1024?n+' Б':n<1048576?(n/1024).toFixed(1)+' КБ':(n/1048576).toFixed(1)+' МБ'}function showStorage(){$('homeView').style.display='none';$('storageView').classList.add('active');$('folderHome').hidden=false;$('folderContent').hidden=true;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='Хранилище'))}function showFolder(folder){currentFolder=folder;let m=folderMeta[folder];$('folderHome').hidden=true;$('folderContent').hidden=false;$('folderTitle').textContent=m.title;$('folderEyebrow').textContent=m.eyebrow;$('filePicker').accept=m.accept;renderItems()}async function renderItems(){let box=$('storedItems');box.innerHTML='<div class="empty">Загрузка…</div>';try{let items=await getItems(currentFolder);if(!items.length){box.innerHTML='<div class="empty">Пока здесь пусто.<br>Нажми «Добавить», чтобы сохранить первый файл.</div>';return}box.innerHTML='';for(let item of items){let card=document.createElement('div');card.className='file-card';let icon=document.createElement('span');icon.className='file-icon';icon.textContent=item.type.startsWith('image/')?'▧':item.type.startsWith('video/')?'▶':item.type.startsWith('audio/')?'♫':'▤';let info=document.createElement('div');info.className='file-info';let name=document.createElement('b');name.textContent=item.name;let meta=document.createElement('small');meta.textContent=formatSize(item.size)+' · '+new Date(item.created).toLocaleDateString('ru-RU');info.append(name,meta);let open=document.createElement('button');open.textContent=item.type.startsWith('audio/')?'Слушать':item.type.startsWith('video/')?'Смотреть':'Открыть';open.onclick=()=>{let url=URL.createObjectURL(item.blob);let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)};let del=document.createElement('button');del.textContent='Удалить';del.onclick=async()=>{if(confirm('Удалить «'+item.name+'»?')){await deleteItem(item.id);renderItems()}};card.append(icon,info,open,del);box.append(card)}}catch(e){box.innerHTML='<div class="empty">Не удалось открыть хранилище. Проверь свободное место.</div>'}}document.querySelectorAll('[data-folder]').forEach(b=>b.onclick=()=>showFolder(b.dataset.folder));$('storageBack').onclick=()=>{$('storageView').classList.remove('active');$('homeView').style.display='block';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='Главная'))};$('folderBack').onclick=()=>{$('folderContent').hidden=true;$('folderHome').hidden=false};$('filePicker').onchange=async e=>{let files=[...e.target.files];if(!files.length)return;let accepted=files.filter(f=>currentFolder==='gallery'?f.type.startsWith('image/')||f.type.startsWith('video/'):currentFolder==='music'?f.type.startsWith('audio/'):true);if(accepted.length!==files.length)toast('Некоторые файлы не подходят для этой папки');try{for(let f of accepted)await saveItem({folder:currentFolder,name:f.name,type:f.type||'application/octet-stream',size:f.size,created:Date.now(),blob:f});toast('Файлы сохранены');await renderItems()}catch(err){toast('Не удалось сохранить: возможно, не хватает места')}e.target.value=''};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{let t=b.dataset.tab;if(t==='Хранилище'){showStorage();return}if(t==='Главная'){$('storageView').classList.remove('active');$('homeView').style.display='block';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));return}toast(t+' — добавим в следующем обновлении');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b))});
+const loadingEl=document.getElementById('loading');
+
+const loadFailsafe=setTimeout(()=>{
+if(loadingEl&&!loadingEl.classList.contains('hide')){
+loadingEl.innerHTML='НЕ УДАЛОСЬ ЗАГРУЗИТЬ 3D<br><small style="letter-spacing:1px;font-weight:400">Проверь интернет и открой страницу через GitHub Pages</small>';
+}
+},10000);
+
+import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(async THREE=>{
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xa9d8fa);
+scene.fog=new THREE.Fog(0xa9d8fa,32,105);
+
+const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,180);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+document.body.insertBefore(renderer.domElement,document.body.firstChild);
+
+scene.add(new THREE.HemisphereLight(0xe5f6ff,0x718c55,2.1));
+
+const sun=new THREE.DirectionalLight(0xfff0d7,3.2);
+sun.position.set(-18,28,12);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-35;
+sun.shadow.camera.right=35;
+sun.shadow.camera.top=35;
+sun.shadow.camera.bottom=-35;
+sun.shadow.bias=-.0002;
+scene.add(sun);
+
+const mat=(c,rough=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:rough});
+const grassMat=mat(0x75b95b);
+const grass2=mat(0x83c968);
+const darkGrass=mat(0x579b4b);
+
+const ground=new THREE.Mesh(
+new THREE.PlaneGeometry(220,220),
+grassMat
+);
+ground.rotation.x=-Math.PI/2;
+ground.position.y=-.06;
+ground.receiveShadow=true;
+scene.add(ground);
+
+// Трава
+for(let i=0;i<750;i++){
+let x=(Math.random()-.5)*190;
+let z=(Math.random()-.5)*190;
+if(Math.hypot(x,z)<5)continue;
+
+let g=new THREE.Group();
+g.position.set(x,0,z);
+let h=.12+Math.random()*.32;
+
+for(let j=0;j<3;j++){
+let blade=new THREE.Mesh(
+new THREE.ConeGeometry(.035,h,4),
+j%2?grass2:darkGrass
+);
+blade.position.set((Math.random()-.5)*.13,h/2,0);
+blade.rotation.z=(Math.random()-.5)*.35;
+g.add(blade);
+}
+scene.add(g);
+}
+
+// Цветы
+const flowerColors=[0xffd5e5,0xfff0a8,0xe8dcff,0xffffff,0xffb7a0];
+
+for(let i=0;i<190;i++){
+let x=(Math.random()-.5)*95;
+let z=(Math.random()-.5)*95;
+if(Math.hypot(x,z)<4)continue;
+
+let group=new THREE.Group();
+group.position.set(x,0,z);
+
+let stem=new THREE.Mesh(
+new THREE.CylinderGeometry(.012,.018,.25,5),
+darkGrass
+);
+stem.position.y=.12;
+group.add(stem);
+
+let c=mat(flowerColors[i%flowerColors.length]);
+
+for(let p=0;p<5;p++){
+let a=p*Math.PI*2/5;
+let petal=new THREE.Mesh(
+new THREE.SphereGeometry(.055,8,6),
+c
+);
+petal.scale.set(1,.55,1);
+petal.position.set(Math.cos(a)*.075,.27,Math.sin(a)*.075);
+group.add(petal);
+}
+
+let center=new THREE.Mesh(
+new THREE.SphereGeometry(.035,8,6),
+mat(0xffd36d)
+);
+center.position.y=.29;
+group.add(center);
+scene.add(group);
+}
+
+// Деревья
+function tree(x,z,s=1){
+let t=new THREE.Group();
+t.position.set(x,0,z);
+t.scale.setScalar(s);
+
+let trunk=new THREE.Mesh(
+new THREE.CylinderGeometry(.18,.28,2.1,7),
+mat(0x76513b)
+);
+trunk.position.y=1.05;
+trunk.castShadow=true;
+t.add(trunk);
+
+for(let i=0;i<4;i++){
+let crown=new THREE.Mesh(
+new THREE.SphereGeometry(1.05-i*.09,12,10),
+mat([0x559d69,0x68ad70,0x7dbb77,0x4e9165][i])
+);
+crown.position.set(
+(Math.random()-.5)*.6,
+2.2+i*.38,
+(Math.random()-.5)*.5
+);
+crown.scale.set(1.05,.9,1);
+crown.castShadow=true;
+t.add(crown);
+}
+scene.add(t);
+}
+
+for(let i=0;i<55;i++){
+let a=Math.random()*Math.PI*2;
+let r=23+Math.random()*38;
+tree(Math.cos(a)*r,Math.sin(a)*r,.7+Math.random()*.8);
+}
+
+// Настоящая 3D-модель персонажа
+// Автор модели: murilo.kleine, Sketchfab, CC Attribution.
+const girl=new THREE.Group();
+scene.add(girl);
+
+const rig=new THREE.Group();
+girl.add(rig);
+
+let mixer=null;
+
+const {GLTFLoader}=await import(
+'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js'
+);
+
+const gltfLoader=new GLTFLoader();
+
+gltfLoader.load('./air-room-character.glb',gltf=>{
+
+const model=gltf.scene;
+model.rotation.y=Math.PI;
+rig.add(model);
+
+let bounds=new THREE.Box3().setFromObject(model);
+const size=bounds.getSize(new THREE.Vector3());
+
+const targetHeight=2.25;
+const scale=targetHeight/Math.max(size.y,0.001);
+
+model.scale.setScalar(scale);
+
+bounds.setFromObject(model);
+model.position.y-=bounds.min.y;
+
+bounds.setFromObject(model);
+const center=bounds.getCenter(new THREE.Vector3());
+
+model.position.x-=center.x;
+model.position.z-=center.z;
+
+if(gltf.animations&&gltf.animations.length){
+mixer=new THREE.AnimationMixer(model);
+mixer.clipAction(gltf.animations[0]).play();
+}
+
+clearTimeout(loadFailsafe);
+loadingEl.classList.add('hide');
+setTimeout(()=>loadingEl.remove(),700);
+
+},undefined,error=>{
+
+console.error('Character model failed to load:',error);
+
+loadingEl.innerHTML='НЕ УДАЛОСЬ ЗАГРУЗИТЬ ПЕРСОНАЖА<br><small style="letter-spacing:1px;font-weight:400">Проверь, что air-room-character.glb загружен рядом с index.html</small>';
+
+});
+
+// Солнце
+const sunBall=new THREE.Mesh(
+new THREE.SphereGeometry(3,24,16),
+new THREE.MeshBasicMaterial({color:0xfff1c7})
+);
+sunBall.position.set(-28,35,-55);
+scene.add(sunBall);
+
+// Облака
+const cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1});
+
+for(let i=0;i<14;i++){
+let cl=new THREE.Group();
+cl.position.set(
+(Math.random()-.5)*100,
+17+Math.random()*8,
+-35-Math.random()*55
+);
+
+for(let j=0;j<5;j++){
+let p=new THREE.Mesh(
+new THREE.SphereGeometry(1.7+Math.random(),12,8),
+cloudMat
+);
+p.position.set((j-2)*1.7,Math.random()*1.1,Math.random());
+p.scale.y=.55;
+cl.add(p);
+}
+scene.add(cl);
+}
+
+// Камера и управление
+let yaw=0;
+let pitch=.22;
+let drag=false;
+let px=0;
+let py=0;
+
+const keys={};
+let moveX=0;
+let moveY=0;
+let velY=0;
+let onGround=true;
+
+function cameraUpdate(){
+let target=new THREE.Vector3(
+girl.position.x,
+2.15+Math.max(0,velY)*.1,
+girl.position.z
+);
+
+let dist=7.6;
+
+let offset=new THREE.Vector3(
+Math.sin(yaw)*dist,
+2.8+pitch*3,
+Math.cos(yaw)*dist
+);
+
+camera.position.copy(target).add(offset);
+camera.lookAt(target);
+}
+
+cameraUpdate();
+
+addEventListener('keydown',e=>{
+keys[e.code]=true;
+
+if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)){
+e.preventDefault();
+}
+
+if(e.code==='Space'&&onGround){
+velY=7;
+onGround=false;
+}
+});
+
+addEventListener('keyup',e=>keys[e.code]=false);
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+if(e.clientX<innerWidth*.35&&innerWidth<800)return;
+drag=true;
+px=e.clientX;
+py=e.clientY;
+renderer.domElement.setPointerCapture(e.pointerId);
+});
+
+renderer.domElement.addEventListener('pointermove',e=>{
+if(!drag)return;
+yaw-=(e.clientX-px)*.006;
+pitch=Math.max(-.1,Math.min(.8,pitch+(e.clientY-py)*.003));
+px=e.clientX;
+py=e.clientY;
+});
+
+renderer.domElement.addEventListener('pointerup',()=>drag=false);
+renderer.domElement.addEventListener('pointercancel',()=>drag=false);
+
+const joy=document.getElementById('joy');
+const nub=document.getElementById('nub');
+const jump=document.getElementById('jump');
+
+if(innerWidth<850){
+joy.style.display='block';
+jump.style.display='block';
+document.getElementById('help').innerHTML='ЛЕВЫЙ КРУГ — ХОДЬБА<br>ВЕДИ ПАЛЬЦЕМ — КАМЕРА';
+document.getElementById('bottom').textContent='MOVE · LOOK AROUND · JUMP';
+}
+
+let joyOn=false;
+
+joy.addEventListener('pointerdown',e=>{
+joyOn=true;
+joy.setPointerCapture(e.pointerId);
+joyMove(e);
+});
+
+joy.addEventListener('pointermove',e=>{
+if(joyOn)joyMove(e);
+});
+
+function joyMove(e){
+let r=joy.getBoundingClientRect();
+let dx=e.clientX-(r.left+r.width/2);
+let dy=e.clientY-(r.top+r.height/2);
+let len=Math.hypot(dx,dy);
+let max=39;
+
+if(len>max){
+dx*=max/len;
+dy*=max/len;
+}
+
+nub.style.transform=`translate(${dx}px,${dy}px)`;
+moveX=dx/max;
+moveY=dy/max;
+}
+
+function joyEnd(){
+joyOn=false;
+moveX=moveY=0;
+nub.style.transform='';
+}
+
+joy.addEventListener('pointerup',joyEnd);
+joy.addEventListener('pointercancel',joyEnd);
+
+jump.addEventListener('pointerdown',e=>{
+e.preventDefault();
+if(onGround){
+velY=7;
+onGround=false;
+}
+});
+
+// Игровой цикл
+let last=performance.now();
+
+function animate(now){
+requestAnimationFrame(animate);
+
+let dt=Math.min((now-last)/1000,.04);
+last=now;
+
+let x=moveX+
+(keys.KeyD||keys.ArrowRight?1:0)-
+(keys.KeyA||keys.ArrowLeft?1:0);
+
+let z=moveY+
+(keys.KeyS||keys.ArrowDown?1:0)-
+(keys.KeyW||keys.ArrowUp?1:0);
+
+let l=Math.hypot(x,z);
+
+if(l>1){
+x/=l;
+z/=l;
+}
+
+let moving=l>.08;
+
+let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+let right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+
+let dir=forward.multiplyScalar(-z).add(right.multiplyScalar(x));
+
+if(moving){
+girl.position.addScaledVector(dir,dt*4.2);
+girl.rotation.y=Math.atan2(dir.x,dir.z);
+}
+
+velY-=17*dt;
+girl.position.y+=velY*dt;
+
+if(girl.position.y<=0){
+girl.position.y=0;
+velY=0;
+onGround=true;
+}
+
+if(mixer)mixer.update(dt);
+
+rig.position.y=girl.position.y;
+
+cameraUpdate();
+renderer.render(scene,camera);
+}
+
+requestAnimationFrame(animate);
+
+setTimeout(()=>{
+document.getElementById('title').style.opacity=0;
+},5000);
+
+addEventListener('resize',()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+if(innerWidth>=850){
+joy.style.display='none';
+jump.style.display='none';
+}else{
+joy.style.display='block';
+jump.style.display='block';
+}
+});
+
+}).catch(error=>{
+
+console.error('3D world failed to load:',error);
+clearTimeout(loadFailsafe);
+
+loadingEl.innerHTML='НЕ УДАЛОСЬ ЗАГРУЗИТЬ 3D<br><small style="letter-spacing:1px;font-weight:400">Нужен интернет для загрузки 3D-движка. Открой игру через GitHub Pages.</small>';
+
+loadingEl.style.opacity='1';
+
+});
 </script>
-</body></html>
+</body>
+</html>
